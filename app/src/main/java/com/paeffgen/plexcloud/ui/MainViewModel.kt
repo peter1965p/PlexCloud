@@ -65,6 +65,7 @@ sealed interface UiEvent {
     data class OpenUrl(val url: String) : UiEvent
     data class Share(val uri: Uri, val mime: String) : UiEvent
     data class Toast(val text: String) : UiEvent
+    data object OpenVault : UiEvent
 }
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
@@ -214,6 +215,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun signOut() = viewModelScope.launch {
         app.auth.signOut()
+        com.paeffgen.plexcloud.vault.FingerKey.forget(app)
         _folder.value = FolderState(); _detail.value = null; _tab.value = Tab.Files
     }
 
@@ -226,7 +228,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun setFilter(f: Filter) { _filter.value = f }
 
     fun open(item: CloudItem) {
-        if (item.folder) load(item.itemId) else showDetail(item)
+        // Der Tresor hat einen eigenen Bildschirm; die normale Liste zeigte nur Geheimtext
+        if (item.tresor) viewModelScope.launch { events.send(UiEvent.OpenVault) }
+        else if (item.folder) load(item.itemId) else showDetail(item)
     }
 
     fun openCrumb(folderId: String) = load(folderId)

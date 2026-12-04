@@ -2,6 +2,12 @@
 
 Alle Versionen von PlexCloud für Android. Der Abschnitt einer Version erscheint in der App als „Was ist neu“.
 
+## [0.3.0] - 2026-12-04
+
+- Neu: **Tresor**, derselbe wie in der Desktop-App. Dateien und Namen werden auf dem Handy verschlüsselt; Tippen auf den Ordner „Tresor“ öffnet ihn
+- Neu: Handy per QR-Code vom Rechner verbinden und danach mit Gesicht, Fingerabdruck oder Handy-PIN entsperren
+- Der Tresor gehört nicht zur automatischen Sicherung. Sind Kennwort und Wiederherstellungsschlüssel verloren, kann niemand die Daten zurückholen
+
 ## [0.2.8] - 2026-11-16
 
 - Neu: Jahresordner statt Monatsordner. Fotos landen in **Bilder/2026**, Videos in **Videos/2026**, genau wie auf dem Rechner (passend zu PlexCloud für Linux)

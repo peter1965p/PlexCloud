@@ -86,6 +86,8 @@ dependencies {
     implementation(libs.androidx.browser)
     implementation(libs.androidx.documentfile)
     implementation(libs.mlkit.document.scanner)
+    implementation(libs.bouncycastle)
+    implementation(libs.code.scanner)
     testImplementation(libs.junit)
     testImplementation(libs.org.json)
     debugImplementation(libs.androidx.compose.ui.tooling)

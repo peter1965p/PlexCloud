@@ -18,6 +18,8 @@ data class CloudItem(
     val updatedAt: String,
     val thumbUrl: String?,
     val count: Int?,
+    val tresor: Boolean = false,
+    val tresorRoot: Boolean = false,
 ) {
     val kind: Kind get() = when {
         folder -> Kind.Folder
@@ -67,6 +69,8 @@ object Parse {
         updatedAt = j.str("updatedAt"),
         thumbUrl = j.str("thumbUrl").ifEmpty { null },
         count = if (j.has("count") && !j.isNull("count")) j.optInt("count") else null,
+        tresor = j.optBoolean("tresor"),
+        tresorRoot = j.optBoolean("tresorRoot"),
     )
 
     fun usage(j: JSONObject?) = Usage(

@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Tresor mit Fingerabdruck entsperren -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
@@ -58,6 +60,12 @@
                 <data android:mimeType="*/*" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".vault.VaultActivity"
+            android:exported="false"
+            android:theme="@style/Theme.PlexCloud"
+            android:windowSoftInputMode="adjustResize" />
 
         <!-- Kamera-Fotos, geteilte Dateien und Update-APKs -->
         <provider

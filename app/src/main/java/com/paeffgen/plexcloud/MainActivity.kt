@@ -118,6 +118,7 @@ private fun App(vm: MainViewModel) {
             when (e) {
                 is UiEvent.OpenUrl -> runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(e.url))) }
                 is UiEvent.Share -> ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType(e.mime).putExtra(Intent.EXTRA_STREAM, e.uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), null))
+                is UiEvent.OpenVault -> ctx.startActivity(Intent(ctx, com.paeffgen.plexcloud.vault.VaultActivity::class.java))
                 is UiEvent.Toast -> Toast.makeText(ctx, e.text, Toast.LENGTH_LONG).show()
             }
         }

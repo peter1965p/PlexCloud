@@ -66,6 +66,23 @@ class PlexCloudApi(private val auth: AuthRepository) {
     suspend fun startThumb(itemId: String, size: Int, contentType: String): JSONObject =
         call("POST", "/items/${enc(itemId)}/miniatur", JSONObject().put("size", size).put("contentType", contentType))
 
+    // ── Tresor: hier geht nur Geheimtext über die Leitung ──
+    /** Alle fertigen Elemente samt Tresor */
+    suspend fun treeWithVault(): List<CloudItem> =
+        Parse.listing(call("GET", "/items", query = mapOf("ansicht" to "baum", "tresor" to "1"))).items
+
+    suspend fun keyFile(rootId: String): JSONObject = call("GET", "/items/${enc(rootId)}/tresor").getJSONObject("keyfile")
+
+    suspend fun createVault(keyFile: JSONObject) { call("POST", "/folders", JSONObject().put("name", "Tresor").put("parentId", ROOT).put("keyfile", keyFile)) }
+
+    suspend fun createVaultFolder(encName: String, parentId: String) { call("POST", "/folders", JSONObject().put("name", encName).put("parentId", parentId).put("tresor", true)) }
+
+    suspend fun startVaultUpload(encName: String, size: Long, parentId: String, replaceId: String?): JSONObject {
+        val body = JSONObject().put("size", size).put("contentType", "application/octet-stream").put("tresor", true)
+        if (replaceId != null) body.put("replaceId", replaceId) else body.put("name", encName).put("parentId", parentId)
+        return call("POST", "/uploads", body)
+    }
+
     private fun enc(s: String) = URLEncoder.encode(s, "UTF-8")
 
     private suspend fun call(method: String, path: String, body: JSONObject? = null, query: Map<String, String> = emptyMap()): JSONObject {
