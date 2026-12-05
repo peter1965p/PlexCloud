@@ -34,3 +34,7 @@ Nicht im Play Store: Installation als APK aus den Releases dieses Repos, Updates
 ## Schriften
 
 Inter, Space Grotesk und JetBrains Mono, alle unter der [SIL Open Font License 1.1](https://openfontlicense.org) (aus [google/fonts](https://github.com/google/fonts)).
+
+## Lizenz
+
+MIT, siehe `LICENSE`. Eingebundene Bibliotheken stehen unter ihren eigenen Lizenzen.
